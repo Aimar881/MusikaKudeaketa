@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="MusikaKudeaketa.MusikariaPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Musikaria">
+
+    <!-- Pantaila korritzeko aukera ematen du -->
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="16">
+
+            <!-- Musikariaren datuen txartela -->
+            <Border Style="{StaticResource Txartela}">
+                <VerticalStackLayout Spacing="12">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16">
+                        <!-- Avatar handia: izenaren eta abizenaren inizialak, kolorearekin -->
+                        <Border x:Name="AvatarBorder" WidthRequest="72" HeightRequest="72" StrokeThickness="0"
+                                StrokeShape="RoundRectangle 36" VerticalOptions="Center">
+                            <Label x:Name="AvatarLabel" TextColor="White" FontSize="26" FontAttributes="Bold"
+                                   HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                        <Label x:Name="IzenOsoaLabel" Grid.Column="1" Style="{StaticResource GoiIzenburua}" VerticalOptions="Center" />
+                    </Grid>
+                    <!-- Musikariaren datuak: izena, abizenak, jaiotze-data eta nazionalitatea -->
+                    <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="10">
+                        <VerticalStackLayout>
+                            <Label Text="Izena" Style="{StaticResource Etiketa}" />
+                            <Label x:Name="IzenaLabel" FontAttributes="Bold" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1">
+                            <Label Text="Abizenak" Style="{StaticResource Etiketa}" />
+                            <Label x:Name="AbizenakLabel" FontAttributes="Bold" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="2">
+                            <Label Text="Jaiotze-data" Style="{StaticResource Etiketa}" />
+                            <Label x:Name="DataLabel" FontAttributes="Bold" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="3">
+                            <Label Text="Nazionalitatea" Style="{StaticResource Etiketa}" />
+                            <Label x:Name="NazionalitateaLabel" FontAttributes="Bold" />
+                        </VerticalStackLayout>
+                    </Grid>
+                    <VerticalStackLayout>
+                        <Label Text="Instrumentua" Style="{StaticResource Etiketa}" />
+                        <Label x:Name="InstrumentuaLabel" FontAttributes="Bold" />
+                    </VerticalStackLayout>
+                    <HorizontalStackLayout Spacing="8">
+                        <!-- Musikaria editatzeko eta ezabatzeko botoiak -->
+                        <Button Text="Editatu" Style="{StaticResource BotoiAzpia}" Clicked="Editatu" />
+                        <Button Text="Ezabatu" Style="{StaticResource BotoiGorria}" Clicked="Ezabatu" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Parte hartu duen taldeen txartela -->
+            <Border Style="{StaticResource Txartela}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Parte hartu duen taldeak" Style="{StaticResource AzpiIzenburua}" />
+                    <!-- Musikariak parte hartu duen taldeak (N:M erlazioa) -->
+                    <CollectionView x:Name="TaldeZerrenda" HeightRequest="240" EmptyView="Ez dago talderik">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <VerticalStackLayout Padding="0,4">
+                                    <Label Text="{Binding Izena}" FontAttributes="Bold" />
+                                    <Label Text="{Binding Azpitestua}" Style="{StaticResource Etiketa}" />
+                                </VerticalStackLayout>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

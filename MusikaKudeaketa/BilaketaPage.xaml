@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="MusikaKudeaketa.BilaketaPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Bilaketa">
+
+    <!-- Pantailaren diseinua: izenburua, bilaketa-barra, emaitza kopurua eta emaitzak -->
+    <Grid RowDefinitions="Auto,Auto,Auto,*" Padding="24" RowSpacing="12">
+
+        <Label Text="Bilaketa" Style="{StaticResource GoiIzenburua}" />
+
+        <!-- Bilaketa-barra: mota, testua eta botoia -->
+        <Grid Grid.Row="1" ColumnDefinitions="220,*,Auto" ColumnSpacing="10">
+            <!-- Bilaketa mota: diskoa, taldea, musikaria, abestia, generoa edo denak -->
+            <Picker x:Name="MotaPicker" SelectedIndex="5">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>Diskoaren arabera</x:String>
+                        <x:String>Taldearen arabera</x:String>
+                        <x:String>Musikariaren arabera</x:String>
+                        <x:String>Abestiaren arabera</x:String>
+                        <x:String>Generoaren arabera</x:String>
+                        <x:String>Denen artean</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+            <!-- Bilatu beharreko testua (Enter sakatuta ere bilatzen du) -->
+            <Entry x:Name="TestuaEntry" Grid.Column="1" Placeholder="Bilatu..." Completed="Bilatu" />
+            <Button Grid.Column="2" Text="Bilatu" Clicked="Bilatu" />
+        </Grid>
+
+        <!-- Emaitza kopurua -->
+        <Label x:Name="KopuruaLabel" Grid.Row="2" Style="{StaticResource Etiketa}" />
+
+        <!-- Emaitzen zerrenda. Emaitza batean klik eginez dagokion pantailara joaten da -->
+        <CollectionView x:Name="EmaitzaZerrenda" Grid.Row="3"
+                        SelectionMode="Single" SelectionChanged="EmaitzaAukeratu"
+                        EmptyView="Ez da emaitzarik aurkitu">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Style="{StaticResource AukeraTxartela}" Margin="0,0,0,8" Padding="12">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                            <!-- Emaitzaren ikonoa: kolorea eta hizkia -->
+                            <Border WidthRequest="44" HeightRequest="44" StrokeThickness="0" StrokeShape="RoundRectangle 10"
+                                    BackgroundColor="{Binding Kolorea}" VerticalOptions="Center">
+                                <Label Text="{Binding Inizalak}" TextColor="White" FontSize="18" FontAttributes="Bold"
+                                       HorizontalOptions="Center" VerticalOptions="Center" />
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                <Label Text="{Binding Mota}" FontAttributes="Bold" FontSize="12" TextColor="{StaticResource Morea}" />
+                                <Label Text="{Binding Izenburua}" FontAttributes="Bold" />
+                                <Label Text="{Binding Xehetasuna}" Style="{StaticResource Etiketa}" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

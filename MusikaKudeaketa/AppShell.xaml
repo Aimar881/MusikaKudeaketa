@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="MusikaKudeaketa.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:MusikaKudeaketa"
+    Title="Musika kudeaketa"
+    Shell.BackgroundColor="{StaticResource Morea}"
+    Shell.ForegroundColor="White"
+    Shell.TitleColor="White"
+    Shell.TabBarBackgroundColor="White"
+    Shell.TabBarForegroundColor="{StaticResource Morea}"
+    Shell.TabBarTitleColor="{StaticResource Morea}"
+    Shell.TabBarUnselectedColor="{StaticResource Grisa}">
+
+    <!-- Behealdeko fitxak. Route-ek pantaila batetik bestera joatea ahalbidetzen du -->
+    <TabBar>
+        <!-- Hasiera pantaila -->
+        <ShellContent Title="Hasiera" Route="Hasiera" ContentTemplate="{DataTemplate local:HasieraPage}" />
+        <!-- Diskoak pantaila -->
+        <ShellContent Title="Diskoak" Route="Diskoak" ContentTemplate="{DataTemplate local:DiskoakPage}" />
+        <!-- Taldeak pantaila -->
+        <ShellContent Title="Taldeak" Route="Taldeak" ContentTemplate="{DataTemplate local:TaldeakPage}" />
+        <!-- Musikariak pantaila -->
+        <ShellContent Title="Musikariak" Route="Musikariak" ContentTemplate="{DataTemplate local:MusikariakPage}" />
+        <!-- Bilaketa pantaila -->
+        <ShellContent Title="Bilaketa" Route="Bilaketa" ContentTemplate="{DataTemplate local:BilaketaPage}" />
+    </TabBar>
+</Shell>

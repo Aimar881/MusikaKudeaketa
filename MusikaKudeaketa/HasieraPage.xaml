@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="MusikaKudeaketa.HasieraPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Hasiera">
+
+    <!-- Pantaila korritzeko aukera ematen du -->
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="18">
+
+            <!-- Pantailaren goiburua -->
+            <Label Text="Musika kudeaketa" Style="{StaticResource GoiIzenburua}" />
+            <Label Text="Diskoak, taldeak eta musikariak leku bakarrean" Style="{StaticResource Etiketa}" />
+
+            <!-- Lau kontagailu-txartel lerro berean -->
+            <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="14">
+                <Border Style="{StaticResource Txartela}">
+                    <VerticalStackLayout>
+                        <!-- Diskoen kopurua (kodean betetzen da) -->
+                        <Label x:Name="DiskoKopurua" FontSize="34" FontAttributes="Bold" TextColor="{StaticResource Morea}" />
+                        <Label Text="Diskoak" Style="{StaticResource Etiketa}" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="1" Style="{StaticResource Txartela}">
+                    <VerticalStackLayout>
+                        <!-- Taldeen kopurua -->
+                        <Label x:Name="TaldeKopurua" FontSize="34" FontAttributes="Bold" TextColor="{StaticResource Morea}" />
+                        <Label Text="Taldeak" Style="{StaticResource Etiketa}" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="2" Style="{StaticResource Txartela}">
+                    <VerticalStackLayout>
+                        <!-- Musikarien kopurua -->
+                        <Label x:Name="MusikariKopurua" FontSize="34" FontAttributes="Bold" TextColor="{StaticResource Morea}" />
+                        <Label Text="Musikariak" Style="{StaticResource Etiketa}" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="3" Style="{StaticResource Txartela}">
+                    <VerticalStackLayout>
+                        <!-- Abestien kopurua -->
+                        <Label x:Name="AbestiKopurua" FontSize="34" FontAttributes="Bold" TextColor="{StaticResource Morea}" />
+                        <Label Text="Abestiak" Style="{StaticResource Etiketa}" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <Border Style="{StaticResource Txartela}">
+                <VerticalStackLayout Spacing="12">
+                    <!-- Laburpen-txartela: batez besteko puntuazioa, disko onena eta luzeena -->
+                    <Label Text="Laburpena" Style="{StaticResource AzpiIzenburua}" />
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="14">
+                        <VerticalStackLayout>
+                            <Label Text="Batez besteko puntuazioa" Style="{StaticResource Etiketa}" />
+                            <!-- Batez besteko puntuazioa -->
+                            <Label x:Name="BatezbestekoaLabel" FontAttributes="Bold" FontSize="18" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1">
+                            <Label Text="Puntuazio onena" Style="{StaticResource Etiketa}" />
+                            <!-- Puntuazio onena duen diskoa -->
+                            <Label x:Name="OnenaLabel" FontAttributes="Bold" FontSize="18" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="2">
+                            <Label Text="Disko luzeena" Style="{StaticResource Etiketa}" />
+                            <!-- Iraupen luzeena duen diskoa -->
+                            <Label x:Name="LuzeenaLabel" FontAttributes="Bold" FontSize="18" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

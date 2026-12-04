@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="MusikaKudeaketa.MusikariakPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Musikariak">
+
+    <!-- Pantailaren diseinua: izenburua, botoia eta zerrenda -->
+    <Grid RowDefinitions="Auto,Auto,*" Padding="24" RowSpacing="12">
+
+        <Label Text="Musikariak" Style="{StaticResource GoiIzenburua}" />
+        <!-- Musikari berria sortzeko botoia -->
+        <Button Grid.Row="1" Text="+ Musikari berria" HorizontalOptions="Start" Clicked="MusikariBerria" />
+
+        <!-- Musikari guztien zerrenda. Klik eginez bere fitxa irekitzen da -->
+        <CollectionView x:Name="MusikariZerrenda" Grid.Row="2"
+                        SelectionMode="Single" SelectionChanged="MusikariaAukeratu"
+                        EmptyView="Ez dago musikaririk">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Style="{StaticResource AukeraTxartela}" Margin="0,0,0,8" Padding="12">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                            <!-- Avatarra: inizialak eta kolorea -->
+                            <Border WidthRequest="44" HeightRequest="44" StrokeThickness="0" StrokeShape="RoundRectangle 22"
+                                    BackgroundColor="{Binding Kolorea}" VerticalOptions="Center">
+                                <Label Text="{Binding Inizialak}" TextColor="White" FontSize="16" FontAttributes="Bold"
+                                       HorizontalOptions="Center" VerticalOptions="Center" />
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                <Label Text="{Binding IzenOsoa}" FontAttributes="Bold" />
+                                <Label Text="{Binding Azpitestua}" Style="{StaticResource Etiketa}" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

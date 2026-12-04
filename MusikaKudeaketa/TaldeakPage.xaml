@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="MusikaKudeaketa.TaldeakPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Taldeak">
+
+    <!-- Bi zutabe: ezkerrean taldeen zerrenda, eskuinean aukeratutako taldearen xehetasunak -->
+    <Grid ColumnDefinitions="320,*" Padding="20" ColumnSpacing="20">
+
+        <Grid RowDefinitions="Auto,*,Auto" RowSpacing="12">
+            <!-- Zerrendaren izenburua -->
+            <Label Text="Musika taldeak" Style="{StaticResource GoiIzenburua}" />
+            <!-- Taldeen zerrenda. Talde bat aukeratzean TaldeaAukeratu metodoa exekutatzen da -->
+            <CollectionView x:Name="TaldeZerrenda" Grid.Row="1"
+                            SelectionMode="Single" SelectionChanged="TaldeaAukeratu">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource AukeraTxartela}" Margin="0,0,0,8">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="{Binding Izena}" FontAttributes="Bold" FontSize="16" />
+                                <Label Text="{Binding Azpitestua}" Style="{StaticResource Etiketa}" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+            <!-- Talde berria sortzeko botoia -->
+            <Button Grid.Row="2" Text="+ Talde berria" Clicked="TaldeBerria" />
+        </Grid>
+
+        <!-- Eskuineko aldea: aukeratutako taldearen xehetasunak -->
+        <ScrollView Grid.Column="1">
+            <VerticalStackLayout Spacing="16">
+
+                <!-- Talde bat aukeratu arte agertzen den mezua -->
+                <Label x:Name="HutsaLabel" Text="Aukeratu talde bat ezkerreko zerrendan" Style="{StaticResource Etiketa}" />
+
+                <!-- Xehetasun-panela (talde bat aukeratzean bakarrik ikusten da) -->
+                <VerticalStackLayout x:Name="XehetasunPanela" Spacing="16" IsVisible="False">
+
+                    <!-- Taldearen datuen txartela -->
+                    <Border Style="{StaticResource Txartela}">
+                        <VerticalStackLayout Spacing="12">
+                            <Label x:Name="IzenaLabel" Style="{StaticResource GoiIzenburua}" />
+                            <!-- Taldearen datuak: jatorrizko herrialdea, sortze-urtea eta generoa -->
+                            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                                <VerticalStackLayout>
+                                    <Label Text="Jatorrizko herrialdea" Style="{StaticResource Etiketa}" />
+                                    <Label x:Name="HerrialdeaLabel" FontAttributes="Bold" />
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Column="1">
+                                    <Label Text="Sortze-urtea" Style="{StaticResource Etiketa}" />
+                                    <Label x:Name="UrteaLabel" FontAttributes="Bold" />
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Column="2">
+                                    <Label Text="Musika-generoa" Style="{StaticResource Etiketa}" />
+                                    <Label x:Name="GeneroaLabel" FontAttributes="Bold" />
+                                </VerticalStackLayout>
+                            </Grid>
+                            <HorizontalStackLayout Spacing="8">
+                                <!-- Taldea editatzeko eta ezabatzeko botoiak -->
+                                <Button Text="Editatu" Style="{StaticResource BotoiAzpia}" Clicked="TaldeaEditatu" />
+                                <Button Text="Ezabatu" Style="{StaticResource BotoiGorria}" Clicked="TaldeaEzabatu" />
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Kideen txartela -->
+                    <Border Style="{StaticResource Txartela}">
+                        <VerticalStackLayout Spacing="10">
+                            <Label Text="Kideak (egin klik musikari baten gainean)" Style="{StaticResource AzpiIzenburua}" />
+
+                            <!-- Taldeko kideen zerrenda. Klik eginez Musikaria pantaila irekitzen da -->
+                            <CollectionView x:Name="KideZerrenda" HeightRequest="230"
+                                            SelectionMode="Single" SelectionChanged="KideaAukeratu"
+                                            EmptyView="Taldeak ez du kiderik">
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Style="{StaticResource AukeraTxartela}" Margin="0,0,0,6" Padding="10">
+                                            <!-- Kide bakoitza: avatarra, izena eta Kendu botoia -->
+                                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                                                <Border WidthRequest="44" HeightRequest="44" StrokeThickness="0" StrokeShape="RoundRectangle 22"
+                                                        BackgroundColor="{Binding Kolorea}" VerticalOptions="Center">
+                                                    <Label Text="{Binding Inizialak}" TextColor="White" FontSize="16" FontAttributes="Bold"
+                                                           HorizontalOptions="Center" VerticalOptions="Center" />
+                                                </Border>
+                                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                                    <Label Text="{Binding IzenOsoa}" FontAttributes="Bold" />
+                                                    <Label Text="{Binding Azpitestua}" Style="{StaticResource Etiketa}" />
+                                                </VerticalStackLayout>
+                                                <Button Grid.Column="2" Text="Kendu" Style="{StaticResource BotoiGorria}"
+                                                        Padding="12,4" Clicked="KideaKendu" />
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+
+                            <BoxView HeightRequest="1" Color="{StaticResource Ertza}" />
+
+                            <!-- Musikariak taldean sartzeko: desplegablea, gehitzeko botoia eta musikari berria sortzekoa -->
+                            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                                <Picker x:Name="EzKidePicker" Title="Gehitu lehendik dagoen musikaria"
+                                        ItemDisplayBinding="{Binding IzenOsoa}" />
+                                <Button Grid.Column="1" Text="Gehitu taldean" Clicked="KideaGehitu" />
+                                <Button Grid.Column="2" Text="+ Musikari berria" Style="{StaticResource BotoiAzpia}" Clicked="MusikariBerria" />
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Taldearen diskoen txartela -->
+                    <Border Style="{StaticResource Txartela}">
+                        <VerticalStackLayout Spacing="10">
+                            <Label Text="Taldearen diskoak" Style="{StaticResource AzpiIzenburua}" />
+                            <!-- Taldearen diskoen zerrenda -->
+                            <CollectionView x:Name="TaldeDiskoZerrenda" HeightRequest="130"
+                                            EmptyView="Ez dago diskorik">
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate>
+                                        <VerticalStackLayout Padding="0,4">
+                                            <Label Text="{Binding Izenburua}" FontAttributes="Bold" />
+                                            <Label Text="{Binding Azpitestua}" Style="{StaticResource Etiketa}" />
+                                        </VerticalStackLayout>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+                        </VerticalStackLayout>
+                    </Border>
+
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

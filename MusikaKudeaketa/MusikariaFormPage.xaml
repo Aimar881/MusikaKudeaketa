@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="MusikaKudeaketa.MusikariaFormPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Musikari berria">
+
+    <!-- Formularioa korritzeko aukera ematen du -->
+    <ScrollView>
+        <!-- Formularioaren txartela -->
+        <Border Style="{StaticResource Txartela}" WidthRequest="480" Margin="0,24" VerticalOptions="Start" HorizontalOptions="Center">
+            <VerticalStackLayout Spacing="10">
+                <!-- Izenburua (editatzean kodetik aldatzen da) -->
+                <Label x:Name="GoiburuaLabel" Text="Musikari berria" Style="{StaticResource GoiIzenburua}" />
+
+                <Label Text="Izena" Style="{StaticResource Etiketa}" />
+                <!-- Musikariaren izena -->
+                <Entry x:Name="IzenaEntry" />
+
+                <Label Text="Abizenak" Style="{StaticResource Etiketa}" />
+                <!-- Abizenak -->
+                <Entry x:Name="AbizenakEntry" />
+
+                <Label Text="Jaiotze-data" Style="{StaticResource Etiketa}" />
+                <!-- Jaiotze-data (ezin da etorkizunekoa izan) -->
+                <DatePicker x:Name="DataPicker" />
+
+                <Label Text="Nazionalitatea" Style="{StaticResource Etiketa}" />
+                <!-- Nazionalitatea -->
+                <Entry x:Name="NazionalitateaEntry" />
+
+                <Label Text="Instrumentua" Style="{StaticResource Etiketa}" />
+                <!-- Instrumentua -->
+                <Entry x:Name="InstrumentuaEntry" />
+
+                <!-- Gorde eta utzi botoiak -->
+                <HorizontalStackLayout Spacing="8" Margin="0,8,0,0">
+                    <Button Text="Gorde" Clicked="Gorde" />
+                    <Button Text="Utzi" Style="{StaticResource BotoiAzpia}" Clicked="Utzi" />
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        </Border>
+    </ScrollView>
+</ContentPage>

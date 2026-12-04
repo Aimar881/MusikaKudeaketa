@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="MusikaKudeaketa.DiskoakPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Diskoak">
+
+    <!-- Bi zutabe: ezkerrean diskoen zerrenda, eskuinean aukeratutako diskoaren xehetasunak -->
+    <Grid ColumnDefinitions="320,*" Padding="20" ColumnSpacing="20">
+
+        <Grid RowDefinitions="Auto,*,Auto" RowSpacing="12">
+            <!-- Zerrendaren izenburua -->
+            <Label Text="Diskoak" Style="{StaticResource GoiIzenburua}" />
+            <!-- Diskoen zerrenda. Disko bat aukeratzean DiskoaAukeratu metodoa exekutatzen da -->
+            <CollectionView x:Name="DiskoZerrenda" Grid.Row="1"
+                            SelectionMode="Single" SelectionChanged="DiskoaAukeratu">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource AukeraTxartela}" Margin="0,0,0,8">
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                                <!-- Diskoaren azala: izenburuaren hasierako hizkia eta kolorea -->
+                                <Border WidthRequest="56" HeightRequest="56" StrokeThickness="0" StrokeShape="RoundRectangle 10"
+                                        BackgroundColor="{Binding Kolorea}" VerticalOptions="Center">
+                                    <Label Text="{Binding Inizala}" TextColor="White" FontSize="24" FontAttributes="Bold"
+                                           HorizontalOptions="Center" VerticalOptions="Center" />
+                                </Border>
+                                <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                    <Label Text="{Binding Izenburua}" FontAttributes="Bold" FontSize="16" />
+                                    <Label Text="{Binding TaldeIzena}" Style="{StaticResource Etiketa}" />
+                                    <Label Text="{Binding Azpitestua}" Style="{StaticResource Etiketa}" />
+                                    <Label Text="{Binding Izarrak}" TextColor="#F2A900" />
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+            <!-- Disko berria sortzeko botoia -->
+            <Button Grid.Row="2" Text="+ Disko berria" Clicked="DiskoBerria" />
+        </Grid>
+
+        <!-- Eskuineko aldea: aukeratutako diskoaren xehetasunak -->
+        <ScrollView Grid.Column="1">
+            <VerticalStackLayout Spacing="16">
+
+                <!-- Disko bat aukeratu arte agertzen den mezua -->
+                <Label x:Name="HutsaLabel" Text="Aukeratu disko bat ezkerreko zerrendan" Style="{StaticResource Etiketa}" />
+
+                <!-- Xehetasun-panela (disko bat aukeratzean bakarrik ikusten da) -->
+                <VerticalStackLayout x:Name="XehetasunPanela" Spacing="16" IsVisible="False">
+
+                    <!-- Diskoaren datuen txartela -->
+                    <Border Style="{StaticResource Txartela}">
+                        <VerticalStackLayout Spacing="12">
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16">
+                                <!-- Diskoaren azal handia -->
+                                <Border x:Name="IrudiBorder" WidthRequest="84" HeightRequest="84" StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 14" VerticalOptions="Center">
+                                    <Label x:Name="IrudiLabel" TextColor="White" FontSize="38" FontAttributes="Bold"
+                                           HorizontalOptions="Center" VerticalOptions="Center" />
+                                </Border>
+                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                                    <Label x:Name="IzenburuaLabel" Style="{StaticResource GoiIzenburua}" />
+                                    <Label x:Name="TaldeaLabel" Style="{StaticResource AzpiIzenburua}" />
+                                </VerticalStackLayout>
+                            </Grid>
+                            <!-- Diskoaren datuak: argitalpen-data, generoa, iraupena eta puntuazioa -->
+                            <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="10">
+                                <VerticalStackLayout>
+                                    <Label Text="Argitalpen-data" Style="{StaticResource Etiketa}" />
+                                    <Label x:Name="DataLabel" FontAttributes="Bold" />
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Column="1">
+                                    <Label Text="Generoa" Style="{StaticResource Etiketa}" />
+                                    <Label x:Name="GeneroaLabel" FontAttributes="Bold" />
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Column="2">
+                                    <Label Text="Iraupena" Style="{StaticResource Etiketa}" />
+                                    <Label x:Name="IraupenaLabel" FontAttributes="Bold" />
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Column="3">
+                                    <Label Text="Puntuazioa" Style="{StaticResource Etiketa}" />
+                                    <Label x:Name="PuntuazioaLabel" FontAttributes="Bold" TextColor="#F2A900" />
+                                </VerticalStackLayout>
+                            </Grid>
+                            <HorizontalStackLayout Spacing="8">
+                                <!-- Diskoa editatzeko eta ezabatzeko botoiak -->
+                                <Button Text="Editatu" Style="{StaticResource BotoiAzpia}" Clicked="DiskoaEditatu" />
+                                <Button Text="Ezabatu" Style="{StaticResource BotoiGorria}" Clicked="DiskoaEzabatu" />
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Abestien txartela -->
+                    <Border Style="{StaticResource Txartela}">
+                        <VerticalStackLayout Spacing="10">
+                            <Label Text="Abestiak" Style="{StaticResource AzpiIzenburua}" />
+
+                            <!-- Abesti-zerrendaren goiburuak -->
+                            <Grid ColumnDefinitions="60,*,90" Padding="8,0">
+                                <Label Text="Pista" Style="{StaticResource Etiketa}" />
+                                <Label Grid.Column="1" Text="Abestia" Style="{StaticResource Etiketa}" />
+                                <Label Grid.Column="2" Text="Iraupena" Style="{StaticResource Etiketa}" />
+                            </Grid>
+
+                            <!-- Diskoaren abestien zerrenda (pista, izena eta iraupena) -->
+                            <CollectionView x:Name="AbestiZerrenda" HeightRequest="190"
+                                            SelectionMode="Single" SelectionChanged="AbestiaAukeratu"
+                                            EmptyView="Ez dago abestirik">
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid ColumnDefinitions="60,*,90" Padding="8,6">
+                                            <Label Text="{Binding PistaZenbakia}" />
+                                            <Label Grid.Column="1" Text="{Binding Izena}" />
+                                            <Label Grid.Column="2" Text="{Binding Iraupena}" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+
+                            <BoxView HeightRequest="1" Color="{StaticResource Ertza}" />
+                            <Label Text="Abestia gehitu edo editatu" Style="{StaticResource Etiketa}" />
+
+                            <!-- Abestia gehitzeko edo editatzeko formularioa: pista, izena eta iraupena (mm:ss) -->
+                            <Grid ColumnDefinitions="80,*,110" ColumnSpacing="8">
+                                <Entry x:Name="AbestiPista" Placeholder="Pista" Keyboard="Numeric" />
+                                <Entry x:Name="AbestiIzena" Grid.Column="1" Placeholder="Abestiaren izena" />
+                                <Entry x:Name="AbestiIraupena" Grid.Column="2" Placeholder="mm:ss" />
+                            </Grid>
+
+                            <HorizontalStackLayout Spacing="8">
+                                <!-- Abestia gehitzeko, aldaketak gordetzeko eta ezabatzeko botoiak -->
+                                <Button Text="Gehitu" Clicked="AbestiaGehitu" />
+                                <Button Text="Gorde aldaketak" Style="{StaticResource BotoiAzpia}" Clicked="AbestiaEditatu" />
+                                <Button Text="Ezabatu" Style="{StaticResource BotoiGorria}" Clicked="AbestiaEzabatu" />
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>
