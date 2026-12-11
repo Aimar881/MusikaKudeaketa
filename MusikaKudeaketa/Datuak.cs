@@ -2,17 +2,17 @@ using SQLite;
 
 namespace MusikaKudeaketa.Modeloak;
 
-/**
- * SQLite datu-baserako sarbide-geruza.
- * Pantailek ez dute inoiz datu-basea zuzenean ukitzen, klase honetako metodoak erabiltzen dituzte.
- */
+/// <summary>
+/// SQLite datu-baserako sarbide-geruza.
+/// Pantailek ez dute inoiz datu-basea zuzenean ukitzen, klase honetako metodoak erabiltzen dituzte.
+/// </summary>
 public static class Datuak
 {
     static readonly SQLiteConnection db;
 
-    /**
-     * Datu-basea irekitzen du, taulak sortzen ditu eta hutsik badago hasierako datuak sartzen ditu.
-     */
+    /// <summary>
+    /// Datu-basea irekitzen du, taulak sortzen ditu eta hutsik badago hasierako datuak sartzen ditu.
+    /// </summary>
     static Datuak()
     {
         string bidea = Path.Combine(FileSystem.AppDataDirectory, "musika.db3");
@@ -27,9 +27,9 @@ public static class Datuak
             HasierakoDatuak();
     }
 
-    /**
-     * Lehen aldiz exekutatzean sartzen diren adibide-datuak.
-     */
+    /// <summary>
+    /// Lehen aldiz exekutatzean sartzen diren adibide-datuak.
+    /// </summary>
     static void HasierakoDatuak()
     {
         var jon = new Musikaria { Izena = "Jon", Abizenak = "Etxeberria", JaiotzeData = new DateTime(1980, 3, 12), Nazionalitatea = "Euskal Herria", Instrumentua = "Gitarra" };
@@ -61,27 +61,27 @@ public static class Datuak
         A(d4, "Tximista", 178, 1); A(d4, "Haizea", 244, 2);
     }
 
-    /**
-     * Abesti bat sortu eta diskoari gehitzen dio (hasierako datuetarako).
-     */
+    /// <summary>
+    /// Abesti bat sortu eta diskoari gehitzen dio (hasierako datuetarako).
+    /// </summary>
     static void A(Diskoa d, string izena, int segundoak, int pista) =>
         db.Insert(new Abestia { DiskoaId = d.Id, Izena = izena, Segundoak = segundoak, PistaZenbakia = pista });
 
-    /**
-     * Musikari bat talde batekin lotzen du (N:M erlazioa).
-     */
+    /// <summary>
+    /// Musikari bat talde batekin lotzen du (N:M erlazioa).
+    /// </summary>
     static void Lotu(Taldea t, Musikaria m) =>
         db.Insert(new TaldeMusikaria { TaldeaId = t.Id, MusikariaId = m.Id });
 
-    /**
-     * Taldearen izena itzultzen du bere Id-aren bidez.
-     */
+    /// <summary>
+    /// Taldearen izena itzultzen du bere Id-aren bidez.
+    /// </summary>
     static string TaldeIzena(int id) => db.Find<Taldea>(id)?.Izena ?? "";
 
     // Diskoak
-    /**
-     * Disko guztiak itzultzen ditu, taldearen izenarekin.
-     */
+    /// <summary>
+    /// Disko guztiak itzultzen ditu, taldearen izenarekin.
+    /// </summary>
     public static List<Diskoa> Diskoak()
     {
         var zerrenda = db.Table<Diskoa>().ToList();
@@ -89,23 +89,23 @@ public static class Datuak
         return zerrenda;
     }
 
-    /**
-     * Talde jakin baten diskoak itzultzen ditu.
-     */
+    /// <summary>
+    /// Talde jakin baten diskoak itzultzen ditu.
+    /// </summary>
     public static List<Diskoa> TaldearenDiskoak(Taldea t) => Diskoak().Where(d => d.TaldeaId == t.Id).ToList();
 
-    /**
-     * Disko berria datu-basean sartzen du.
-     */
+    /// <summary>
+    /// Disko berria datu-basean sartzen du.
+    /// </summary>
     public static void DiskoaGehitu(Diskoa d) => db.Insert(d);
-    /**
-     * Dagoen diskoaren datuak eguneratzen ditu.
-     */
+    /// <summary>
+    /// Dagoen diskoaren datuak eguneratzen ditu.
+    /// </summary>
     public static void DiskoaEguneratu(Diskoa d) => db.Update(d);
 
-    /**
-     * Diskoa eta bere abesti guztiak ezabatzen ditu.
-     */
+    /// <summary>
+    /// Diskoa eta bere abesti guztiak ezabatzen ditu.
+    /// </summary>
     public static void DiskoaEzabatu(Diskoa d)
     {
         db.Execute("DELETE FROM Abestia WHERE DiskoaId = ?", d.Id);
@@ -113,58 +113,58 @@ public static class Datuak
     }
 
     // Abestiak
-    /**
-     * Disko baten abestiak itzultzen ditu, pista zenbakiaren arabera ordenatuta.
-     */
+    /// <summary>
+    /// Disko baten abestiak itzultzen ditu, pista zenbakiaren arabera ordenatuta.
+    /// </summary>
     public static List<Abestia> Abestiak(Diskoa d)
     {
         int id = d.Id;
         return db.Table<Abestia>().Where(a => a.DiskoaId == id).OrderBy(a => a.PistaZenbakia).ToList();
     }
 
-    /**
-     * Diskoaren iraupena kalkulatzen du, abestien iraupenak batuz.
-     */
+    /// <summary>
+    /// Diskoaren iraupena kalkulatzen du, abestien iraupenak batuz.
+    /// </summary>
     public static string Iraupena(Diskoa d) => Denbora.Formatu(Abestiak(d).Sum(a => a.Segundoak));
 
-    /**
-     * Abesti berria sartzen du.
-     */
+    /// <summary>
+    /// Abesti berria sartzen du.
+    /// </summary>
     public static void AbestiaGehitu(Abestia a) => db.Insert(a);
-    /**
-     * Abestiaren datuak eguneratzen ditu.
-     */
+    /// <summary>
+    /// Abestiaren datuak eguneratzen ditu.
+    /// </summary>
     public static void AbestiaEguneratu(Abestia a) => db.Update(a);
-    /**
-     * Abestia ezabatzen du.
-     */
+    /// <summary>
+    /// Abestia ezabatzen du.
+    /// </summary>
     public static void AbestiaEzabatu(Abestia a) => db.Delete(a);
 
-    /**
-     * Pista zenbaki hori diskoko beste abesti batek erabiltzen duen egiaztatzen du.
-     * abestiaId-rekin editatzen ari den abestia baztertzen da.
-     */
+    /// <summary>
+    /// Pista zenbaki hori diskoko beste abesti batek erabiltzen duen egiaztatzen du.
+    /// abestiaId-rekin editatzen ari den abestia baztertzen da.
+    /// </summary>
     public static bool PistaErabilita(int diskoaId, int pista, int abestiaId) =>
         db.Table<Abestia>().Where(a => a.DiskoaId == diskoaId && a.PistaZenbakia == pista && a.Id != abestiaId).Count() > 0;
 
     // Taldeak
-    /**
-     * Talde guztiak itzultzen ditu.
-     */
+    /// <summary>
+    /// Talde guztiak itzultzen ditu.
+    /// </summary>
     public static List<Taldea> Taldeak() => db.Table<Taldea>().ToList();
-    /**
-     * Talde berria sartzen du.
-     */
+    /// <summary>
+    /// Talde berria sartzen du.
+    /// </summary>
     public static void TaldeaGehitu(Taldea t) => db.Insert(t);
-    /**
-     * Taldearen datuak eguneratzen ditu.
-     */
+    /// <summary>
+    /// Taldearen datuak eguneratzen ditu.
+    /// </summary>
     public static void TaldeaEguneratu(Taldea t) => db.Update(t);
 
-    /**
-     * Taldea ezabatzen du.
-     * Diskoak baditu ez du ezabatzen eta false itzultzen du.
-     */
+    /// <summary>
+    /// Taldea ezabatzen du.
+    /// Diskoak baditu ez du ezabatzen eta false itzultzen du.
+    /// </summary>
     public static bool TaldeaEzabatu(Taldea t)
     {
         int id = t.Id;
@@ -175,26 +175,26 @@ public static class Datuak
     }
 
     // Musikariak
-    /**
-     * Musikari guztiak itzultzen ditu.
-     */
+    /// <summary>
+    /// Musikari guztiak itzultzen ditu.
+    /// </summary>
     public static List<Musikaria> Musikariak() => db.Table<Musikaria>().ToList();
-    /**
-     * Musikari bat itzultzen du bere Id-aren bidez (ez badago, null).
-     */
+    /// <summary>
+    /// Musikari bat itzultzen du bere Id-aren bidez (ez badago, null).
+    /// </summary>
     public static Musikaria? MusikariaLortu(int id) => db.Find<Musikaria>(id);
-    /**
-     * Musikari berria sartzen du.
-     */
+    /// <summary>
+    /// Musikari berria sartzen du.
+    /// </summary>
     public static void MusikariaGehitu(Musikaria m) => db.Insert(m);
-    /**
-     * Musikariaren datuak eguneratzen ditu.
-     */
+    /// <summary>
+    /// Musikariaren datuak eguneratzen ditu.
+    /// </summary>
     public static void MusikariaEguneratu(Musikaria m) => db.Update(m);
 
-    /**
-     * Musikaria eta taldeekin dituen loturak ezabatzen ditu.
-     */
+    /// <summary>
+    /// Musikaria eta taldeekin dituen loturak ezabatzen ditu.
+    /// </summary>
     public static void MusikariaEzabatu(Musikaria m)
     {
         db.Execute("DELETE FROM TaldeMusikaria WHERE MusikariaId = ?", m.Id);
@@ -202,32 +202,32 @@ public static class Datuak
     }
 
     // N:M erlazioa
-    /**
-     * Talde bateko musikariak itzultzen ditu (JOIN bidez).
-     */
+    /// <summary>
+    /// Talde bateko musikariak itzultzen ditu (JOIN bidez).
+    /// </summary>
     public static List<Musikaria> Kideak(Taldea t) =>
         db.Query<Musikaria>(
             "SELECT m.* FROM Musikaria m JOIN TaldeMusikaria tm ON tm.MusikariaId = m.Id WHERE tm.TaldeaId = ?", t.Id);
 
-    /**
-     * Musikari batek parte hartu duen taldeak itzultzen ditu (JOIN bidez).
-     */
+    /// <summary>
+    /// Musikari batek parte hartu duen taldeak itzultzen ditu (JOIN bidez).
+    /// </summary>
     public static List<Taldea> MusikariarenTaldeak(Musikaria m) =>
         db.Query<Taldea>(
             "SELECT t.* FROM Taldea t JOIN TaldeMusikaria tm ON tm.TaldeaId = t.Id WHERE tm.MusikariaId = ?", m.Id);
 
-    /**
-     * Talde horretan oraindik ez dauden musikariak itzultzen ditu.
-     */
+    /// <summary>
+    /// Talde horretan oraindik ez dauden musikariak itzultzen ditu.
+    /// </summary>
     public static List<Musikaria> EzKideak(Taldea t)
     {
         var kideak = Kideak(t);
         return Musikariak().Where(m => !kideak.Any(k => k.Id == m.Id)).ToList();
     }
 
-    /**
-     * Musikaria taldean sartzen du, lehendik ez badago.
-     */
+    /// <summary>
+    /// Musikaria taldean sartzen du, lehendik ez badago.
+    /// </summary>
     public static void KideaGehitu(Taldea t, Musikaria m)
     {
         var dago = db.Query<TaldeMusikaria>(
@@ -235,16 +235,16 @@ public static class Datuak
         if (dago.Count == 0) Lotu(t, m);
     }
 
-    /**
-     * Musikaria taldetik kentzen du (musikaria ez da ezabatzen).
-     */
+    /// <summary>
+    /// Musikaria taldetik kentzen du (musikaria ez da ezabatzen).
+    /// </summary>
     public static void KideaKendu(Taldea t, Musikaria m) =>
         db.Execute("DELETE FROM TaldeMusikaria WHERE TaldeaId = ? AND MusikariaId = ?", t.Id, m.Id);
 
     // Estatistikak
-    /**
-     * Hasiera pantailako estatistikak kalkulatzen ditu.
-     */
+    /// <summary>
+    /// Hasiera pantailako estatistikak kalkulatzen ditu.
+    /// </summary>
     public static (int Diskoak, int Taldeak, int Musikariak, int Abestiak, double Batezbestekoa, string Onena, string Luzeena) Estatistikak()
     {
         var diskoak = Diskoak();
@@ -263,10 +263,10 @@ public static class Datuak
     }
 
     // mota: 0 diskoa, 1 taldea, 2 musikaria, 3 abestia, 4 generoa, 5 denak
-    /**
-     * Testua bilatzen du aukeratutako motaren arabera.
-     * mota: 0 diskoa, 1 taldea, 2 musikaria, 3 abestia, 4 generoa, 5 denak.
-     */
+    /// <summary>
+    /// Testua bilatzen du aukeratutako motaren arabera.
+    /// mota: 0 diskoa, 1 taldea, 2 musikaria, 3 abestia, 4 generoa, 5 denak.
+    /// </summary>
     public static List<Emaitza> Bilatu(int mota, string testua)
     {
         testua = testua.Trim();

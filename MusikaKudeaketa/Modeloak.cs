@@ -3,10 +3,10 @@ using SQLite;
 
 namespace MusikaKudeaketa.Modeloak;
 
-/**
- * Musikari baten datuak (taula: Musikaria).
- * IzenOsoa, Azpitestua, Inizialak eta Kolorea kalkulatuak dira, ez dira datu-basean gordetzen.
- */
+/// <summary>
+/// Musikari baten datuak (taula: Musikaria).
+/// IzenOsoa, Azpitestua, Inizialak eta Kolorea kalkulatuak dira, ez dira datu-basean gordetzen.
+/// </summary>
 public class Musikaria
 {
     [PrimaryKey, AutoIncrement]
@@ -22,9 +22,9 @@ public class Musikaria
     public Color Kolorea => Itxura.Kolorea(IzenOsoa);
 }
 
-/**
- * Musika-talde baten datuak (taula: Taldea).
- */
+/// <summary>
+/// Musika-talde baten datuak (taula: Taldea).
+/// </summary>
 public class Taldea
 {
     [PrimaryKey, AutoIncrement]
@@ -36,10 +36,10 @@ public class Taldea
     public string Azpitestua => $"{Herrialdea} · {SortzeUrtea} · {Generoa}";
 }
 
-/**
- * Taldeen eta musikarien arteko N:M erlazioa (taula tartekaria).
- * Erregistro bakoitzak talde bat eta musikari bat lotzen ditu.
- */
+/// <summary>
+/// Taldeen eta musikarien arteko N:M erlazioa (taula tartekaria).
+/// Erregistro bakoitzak talde bat eta musikari bat lotzen ditu.
+/// </summary>
 public class TaldeMusikaria
 {
     [PrimaryKey, AutoIncrement]
@@ -48,10 +48,10 @@ public class TaldeMusikaria
     public int MusikariaId { get; set; }
 }
 
-/**
- * Disko baten datuak (taula: Diskoa).
- * TaldeaId-k diskoa zein talderi dagokion adierazten du.
- */
+/// <summary>
+/// Disko baten datuak (taula: Diskoa).
+/// TaldeaId-k diskoa zein talderi dagokion adierazten du.
+/// </summary>
 public class Diskoa
 {
     [PrimaryKey, AutoIncrement]
@@ -71,10 +71,10 @@ public class Diskoa
     public string PuntuazioTestua => $"{Itxura.Izarrak(Puntuazioa)}  {Puntuazioa:0.0}";
 }
 
-/**
- * Disko bateko abesti baten datuak (taula: Abestia).
- * Iraupena segundotan gordetzen da.
- */
+/// <summary>
+/// Disko bateko abesti baten datuak (taula: Abestia).
+/// Iraupena segundotan gordetzen da.
+/// </summary>
 public class Abestia
 {
     [PrimaryKey, AutoIncrement]
@@ -86,10 +86,10 @@ public class Abestia
     public string Iraupena => Denbora.Formatu(Segundoak);
 }
 
-/**
- * Bilaketaren emaitza bakar bat.
- * Ez da taula bat, zerrendan erakusteko soilik erabiltzen da.
- */
+/// <summary>
+/// Bilaketaren emaitza bakar bat.
+/// Ez da taula bat, zerrendan erakusteko soilik erabiltzen da.
+/// </summary>
 public class Emaitza
 {
     public string Mota { get; set; } = "";
@@ -102,20 +102,20 @@ public class Emaitza
     public Color Kolorea { get; set; } = Colors.Gray;
 }
 
-/**
- * Denbora segundotatik mm:ss formatura eta alderantziz bihurtzeko laguntza-klasea.
- */
+/// <summary>
+/// Denbora segundotatik mm:ss formatura eta alderantziz bihurtzeko laguntza-klasea.
+/// </summary>
 public static class Denbora
 {
-    /**
-     * Segundo kopurua mm:ss testu bihurtzen du.
-     */
+    /// <summary>
+    /// Segundo kopurua mm:ss testu bihurtzen du.
+    /// </summary>
     public static string Formatu(int segundoak) => $"{segundoak / 60:00}:{segundoak % 60:00}";
 
-    /**
-     * mm:ss formatuko testua segundo bihurtzen du.
-     * Formatua zuzena bada true itzultzen du, bestela false.
-     */
+    /// <summary>
+    /// mm:ss formatuko testua segundo bihurtzen du.
+    /// Formatua zuzena bada true itzultzen du, bestela false.
+    /// </summary>
     public static bool Aztertu(string? testua, out int segundoak)
     {
         segundoak = 0;
@@ -128,9 +128,9 @@ public static class Denbora
     }
 }
 
-/**
- * Itxura-laguntzailea: koloreak, inizialak eta izarrak.
- */
+/// <summary>
+/// Itxura-laguntzailea: koloreak, inizialak eta izarrak.
+/// </summary>
 public static class Itxura
 {
     static readonly Color[] Koloreak =
@@ -140,9 +140,9 @@ public static class Itxura
         Color.FromArgb("#C2410C"), Color.FromArgb("#0F766E")
     };
 
-    /**
-     * Testu batetik beti kolore bera lortzen du (karaktereen batura erabiliz).
-     */
+    /// <summary>
+    /// Testu batetik beti kolore bera lortzen du (karaktereen batura erabiliz).
+    /// </summary>
     public static Color Kolorea(string testua)
     {
         int batura = 0;
@@ -150,15 +150,15 @@ public static class Itxura
         return Koloreak[batura % Koloreak.Length];
     }
 
-    /**
-     * Testuaren lehen letra maiuskulaz itzultzen du.
-     */
+    /// <summary>
+    /// Testuaren lehen letra maiuskulaz itzultzen du.
+    /// </summary>
     public static string Inizala(string testua) =>
         testua.Length > 0 ? testua[..1].ToUpper() : "?";
 
-    /**
-     * 0-10 puntuazioa 0-5 izar bihurtzen du.
-     */
+    /// <summary>
+    /// 0-10 puntuazioa 0-5 izar bihurtzen du.
+    /// </summary>
     public static string Izarrak(double puntuazioa)
     {
         int n = Math.Clamp((int)Math.Round(puntuazioa / 2), 0, 5);
