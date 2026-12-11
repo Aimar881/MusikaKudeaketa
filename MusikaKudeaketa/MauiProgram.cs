@@ -2,8 +2,14 @@
 
 namespace MusikaKudeaketa
 {
+    /// <summary>
+    /// Aplikazioaren konfigurazioa: letra-tipoak eta erregistroak (logging).
+    /// </summary>
     public static class MauiProgram
     {
+        /// <summary>
+        /// MAUI aplikazioa sortzen eta konfiguratzen du.
+        /// </summary>
         public static MauiApp CreateMauiApp()
         {
             var builder = MauiApp.CreateBuilder();
