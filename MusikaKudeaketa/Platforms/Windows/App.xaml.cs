@@ -6,19 +6,21 @@
 namespace MusikaKudeaketa.WinUI
 {
     /// <summary>
-    /// Provides application-specific behavior to supplement the default Application class.
+    /// Windows plataformako aplikazioaren klasea.
     /// </summary>
     public partial class App : MauiWinUIApplication
     {
         /// <summary>
-        /// Initializes the singleton application object.  This is the first line of authored code
-        /// executed, and as such is the logical equivalent of main() or WinMain().
+        /// Aplikazioa hasieratzen du.
         /// </summary>
         public App()
         {
             this.InitializeComponent();
         }
 
+        /// <summary>
+        /// MAUI aplikazioa sortzen du MauiProgram-en konfigurazioarekin.
+        /// </summary>
         protected override MauiApp CreateMauiApp() => MauiProgram.CreateMauiApp();
     }
 
