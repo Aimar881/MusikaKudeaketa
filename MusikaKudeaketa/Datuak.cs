@@ -8,6 +8,9 @@ namespace MusikaKudeaketa.Modeloak;
 /// </summary>
 public static class Datuak
 {
+    /// <summary>
+    /// SQLite datu-baseko konexioa, aplikazio osoan partekatua.
+    /// </summary>
     static readonly SQLiteConnection db;
 
     /// <summary>
@@ -272,6 +275,7 @@ public static class Datuak
         testua = testua.Trim();
         var emaitzak = new List<Emaitza>();
         var diskoak = Diskoak();
+        // Testua bilatutako hitza duen ala ez (maiuskulak/minuskulak kontuan hartu gabe)
         bool Bat(string s) => s.Contains(testua, StringComparison.OrdinalIgnoreCase);
 
         if (mota == 0 || mota == 5)
