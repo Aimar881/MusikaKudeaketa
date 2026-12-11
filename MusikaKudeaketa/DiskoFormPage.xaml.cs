@@ -3,19 +3,19 @@ using MusikaKudeaketa.Modeloak;
 
 namespace MusikaKudeaketa;
 
-/**
- * Diskoa sortzeko edo editatzeko formularioa.
- */
+/// <summary>
+/// Diskoa sortzeko edo editatzeko formularioa.
+/// </summary>
 public partial class DiskoFormPage : ContentPage
 {
-    /**
-     * Editatzen ari den diskoa. null bada, disko berria da.
-     */
+    /// <summary>
+    /// Editatzen ari den diskoa. null bada, disko berria da.
+    /// </summary>
     readonly Diskoa? editatzekoa;
 
-    /**
-     * diskoa pasatzen bada editatzeko moduan irekitzen da, bestela disko berria sortzeko.
-     */
+    /// <summary>
+    /// diskoa pasatzen bada editatzeko moduan irekitzen da, bestela disko berria sortzeko.
+    /// </summary>
     public DiskoFormPage(Diskoa? diskoa = null)
     {
         InitializeComponent();
@@ -37,10 +37,10 @@ public partial class DiskoFormPage : ContentPage
         }
     }
 
-    /**
-     * Datuak balioztatzen ditu: taldea nahitaezkoa, data ez da etorkizunekoa izan behar
-     * eta puntuazioa 0 eta 10 artekoa. Gero diskoa sortu edo eguneratu egiten du.
-     */
+    /// <summary>
+    /// Datuak balioztatzen ditu: taldea nahitaezkoa, data ez da etorkizunekoa izan behar
+    /// eta puntuazioa 0 eta 10 artekoa. Gero diskoa sortu edo eguneratu egiten du.
+    /// </summary>
     async void Gorde(object? sender, EventArgs e)
     {
         if (TaldePicker.SelectedItem is not Taldea taldea)
@@ -82,9 +82,9 @@ public partial class DiskoFormPage : ContentPage
         await Navigation.PopAsync();
     }
 
-    /**
-     * Aldaketak gorde gabe atzera egiten du.
-     */
+    /// <summary>
+    /// Aldaketak gorde gabe atzera egiten du.
+    /// </summary>
     async void Utzi(object? sender, EventArgs e)
     {
         await Navigation.PopAsync();

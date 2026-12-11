@@ -2,46 +2,46 @@ using MusikaKudeaketa.Modeloak;
 
 namespace MusikaKudeaketa;
 
-/**
- * Diskoak pantaila.
- * Ezkerrean diskoen zerrenda eta eskuinean aukeratutako diskoaren datuak eta abestiak (gehitu, editatu, ezabatu).
- */
+/// <summary>
+/// Diskoak pantaila.
+/// Ezkerrean diskoen zerrenda eta eskuinean aukeratutako diskoaren datuak eta abestiak (gehitu, editatu, ezabatu).
+/// </summary>
 public partial class DiskoakPage : ContentPage
 {
-    /**
-     * Beste pantaila batetik (bilaketa, disko berria) zein disko aukeratu behar den adierazten du.
-     */
+    /// <summary>
+    /// Beste pantaila batetik (bilaketa, disko berria) zein disko aukeratu behar den adierazten du.
+    /// </summary>
     public static int? HautatzekoId;
 
-    /**
-     * Une honetan aukeratuta dagoen diskoa.
-     */
+    /// <summary>
+    /// Une honetan aukeratuta dagoen diskoa.
+    /// </summary>
     Diskoa? diskoa;
-    /**
-     * Une honetan aukeratuta dagoen abestia.
-     */
+    /// <summary>
+    /// Une honetan aukeratuta dagoen abestia.
+    /// </summary>
     Abestia? abestia;
 
-    /**
-     * Pantaila hasieratzen du.
-     */
+    /// <summary>
+    /// Pantaila hasieratzen du.
+    /// </summary>
     public DiskoakPage()
     {
         InitializeComponent();
     }
 
-    /**
-     * Pantaila agertzen den bakoitzean zerrenda berriz kargatzen du.
-     */
+    /// <summary>
+    /// Pantaila agertzen den bakoitzean zerrenda berriz kargatzen du.
+    /// </summary>
     protected override void OnAppearing()
     {
         base.OnAppearing();
         Berritu();
     }
 
-    /**
-     * Diskoen zerrenda datu-basetik kargatzen du eta aukeratutako diskoa mantentzen saiatzen da.
-     */
+    /// <summary>
+    /// Diskoen zerrenda datu-basetik kargatzen du eta aukeratutako diskoa mantentzen saiatzen da.
+    /// </summary>
     void Berritu()
     {
         int? id = HautatzekoId ?? diskoa?.Id;
@@ -53,9 +53,9 @@ public partial class DiskoakPage : ContentPage
         DiskoaErakutsi();
     }
 
-    /**
-     * Zerrendan disko bat aukeratzean bere datuak erakusten ditu.
-     */
+    /// <summary>
+    /// Zerrendan disko bat aukeratzean bere datuak erakusten ditu.
+    /// </summary>
     void DiskoaAukeratu(object? sender, SelectionChangedEventArgs e)
     {
         if (e.CurrentSelection.FirstOrDefault() is not Diskoa d) return;
@@ -63,10 +63,10 @@ public partial class DiskoakPage : ContentPage
         DiskoaErakutsi();
     }
 
-    /**
-     * Aukeratutako diskoaren datuak eta abestiak erakusten ditu.
-     * Diskorik ez badago, xehetasun-panela ezkutatzen da.
-     */
+    /// <summary>
+    /// Aukeratutako diskoaren datuak eta abestiak erakusten ditu.
+    /// Diskorik ez badago, xehetasun-panela ezkutatzen da.
+    /// </summary>
     void DiskoaErakutsi()
     {
         abestia = null;
@@ -86,26 +86,26 @@ public partial class DiskoakPage : ContentPage
         AbestiZerrenda.ItemsSource = Datuak.Abestiak(diskoa);
     }
 
-    /**
-     * Disko berria sortzeko formularioa irekitzen du.
-     */
+    /// <summary>
+    /// Disko berria sortzeko formularioa irekitzen du.
+    /// </summary>
     async void DiskoBerria(object? sender, EventArgs e)
     {
         await Navigation.PushAsync(new DiskoFormPage());
     }
 
-    /**
-     * Aukeratutako diskoa editatzeko formularioa irekitzen du.
-     */
+    /// <summary>
+    /// Aukeratutako diskoa editatzeko formularioa irekitzen du.
+    /// </summary>
     async void DiskoaEditatu(object? sender, EventArgs e)
     {
         if (diskoa == null) return;
         await Navigation.PushAsync(new DiskoFormPage(diskoa));
     }
 
-    /**
-     * Berrespena eskatu ondoren diskoa eta bere abestiak ezabatzen ditu.
-     */
+    /// <summary>
+    /// Berrespena eskatu ondoren diskoa eta bere abestiak ezabatzen ditu.
+    /// </summary>
     async void DiskoaEzabatu(object? sender, EventArgs e)
     {
         if (diskoa == null) return;
@@ -115,9 +115,9 @@ public partial class DiskoakPage : ContentPage
         Berritu();
     }
 
-    /**
-     * Abesti bat aukeratzean bere datuak formularioan jartzen ditu editatzeko.
-     */
+    /// <summary>
+    /// Abesti bat aukeratzean bere datuak formularioan jartzen ditu editatzeko.
+    /// </summary>
     void AbestiaAukeratu(object? sender, SelectionChangedEventArgs e)
     {
         abestia = e.CurrentSelection.FirstOrDefault() as Abestia;
@@ -127,10 +127,10 @@ public partial class DiskoakPage : ContentPage
         AbestiPista.Text = abestia.PistaZenbakia.ToString();
     }
 
-    /**
-     * Formularioko datuak balioztatzen ditu (izena, iraupena mm:ss formatuan, pista zenbakia ez errepikatua)
-     * eta abestian gordetzen ditu. Errorerik badago false itzultzen du.
-     */
+    /// <summary>
+    /// Formularioko datuak balioztatzen ditu (izena, iraupena mm:ss formatuan, pista zenbakia ez errepikatua)
+    /// eta abestian gordetzen ditu. Errorerik badago false itzultzen du.
+    /// </summary>
     async Task<bool> AbestiaBete(Abestia a)
     {
         string izena = AbestiIzena.Text?.Trim() ?? "";
@@ -161,9 +161,9 @@ public partial class DiskoakPage : ContentPage
         return true;
     }
 
-    /**
-     * Abesti berria gehitzen dio aukeratutako diskoari.
-     */
+    /// <summary>
+    /// Abesti berria gehitzen dio aukeratutako diskoari.
+    /// </summary>
     async void AbestiaGehitu(object? sender, EventArgs e)
     {
         if (diskoa == null) return;
@@ -173,9 +173,9 @@ public partial class DiskoakPage : ContentPage
         DiskoaErakutsi();
     }
 
-    /**
-     * Aukeratutako abestiaren aldaketak gordetzen ditu.
-     */
+    /// <summary>
+    /// Aukeratutako abestiaren aldaketak gordetzen ditu.
+    /// </summary>
     async void AbestiaEditatu(object? sender, EventArgs e)
     {
         if (diskoa == null || abestia == null)
@@ -188,9 +188,9 @@ public partial class DiskoakPage : ContentPage
         DiskoaErakutsi();
     }
 
-    /**
-     * Berrespena eskatu ondoren abestia ezabatzen du.
-     */
+    /// <summary>
+    /// Berrespena eskatu ondoren abestia ezabatzen du.
+    /// </summary>
     async void AbestiaEzabatu(object? sender, EventArgs e)
     {
         if (diskoa == null || abestia == null)

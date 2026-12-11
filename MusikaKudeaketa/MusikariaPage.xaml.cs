@@ -2,29 +2,29 @@ using MusikaKudeaketa.Modeloak;
 
 namespace MusikaKudeaketa;
 
-/**
- * Musikari baten fitxa: bere datuak eta parte hartu duen taldeak.
- */
+/// <summary>
+/// Musikari baten fitxa: bere datuak eta parte hartu duen taldeak.
+/// </summary>
 public partial class MusikariaPage : ContentPage
 {
-    /**
-     * Erakusten ari den musikaria.
-     */
+    /// <summary>
+    /// Erakusten ari den musikaria.
+    /// </summary>
     Musikaria musikaria;
 
-    /**
-     * Fitxa erakutsi beharreko musikariarekin hasieratzen da.
-     */
+    /// <summary>
+    /// Fitxa erakutsi beharreko musikariarekin hasieratzen da.
+    /// </summary>
     public MusikariaPage(Musikaria m)
     {
         InitializeComponent();
         musikaria = m;
     }
 
-    /**
-     * Musikaria datu-basetik berriz kargatzen du (editatu ostean aldaketak ikusteko).
-     * Ezabatuta badago, atzera egiten du.
-     */
+    /// <summary>
+    /// Musikaria datu-basetik berriz kargatzen du (editatu ostean aldaketak ikusteko).
+    /// Ezabatuta badago, atzera egiten du.
+    /// </summary>
     protected override async void OnAppearing()
     {
         base.OnAppearing();
@@ -48,17 +48,17 @@ public partial class MusikariaPage : ContentPage
         TaldeZerrenda.ItemsSource = Datuak.MusikariarenTaldeak(musikaria);
     }
 
-    /**
-     * Musikaria editatzeko formularioa irekitzen du.
-     */
+    /// <summary>
+    /// Musikaria editatzeko formularioa irekitzen du.
+    /// </summary>
     async void Editatu(object? sender, EventArgs e)
     {
         await Navigation.PushAsync(new MusikariaFormPage(musikaria));
     }
 
-    /**
-     * Berrespena eskatu ondoren musikaria eta bere talde-loturak ezabatzen ditu.
-     */
+    /// <summary>
+    /// Berrespena eskatu ondoren musikaria eta bere talde-loturak ezabatzen ditu.
+    /// </summary>
     async void Ezabatu(object? sender, EventArgs e)
     {
         if (!await DisplayAlertAsync("Ezabatu", $"{musikaria.IzenOsoa} ezabatu nahi duzu? Talde guztietatik kenduko da.", "Bai", "Ez")) return;

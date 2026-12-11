@@ -2,42 +2,42 @@ using MusikaKudeaketa.Modeloak;
 
 namespace MusikaKudeaketa;
 
-/**
- * Taldeak pantaila.
- * Ezkerrean taldeen zerrenda eta eskuinean aukeratutako taldearen datuak, kideak eta diskoak.
- */
+/// <summary>
+/// Taldeak pantaila.
+/// Ezkerrean taldeen zerrenda eta eskuinean aukeratutako taldearen datuak, kideak eta diskoak.
+/// </summary>
 public partial class TaldeakPage : ContentPage
 {
-    /**
-     * Beste pantaila batetik zein talde aukeratu behar den adierazten du.
-     */
+    /// <summary>
+    /// Beste pantaila batetik zein talde aukeratu behar den adierazten du.
+    /// </summary>
     public static int? HautatzekoId;
 
-    /**
-     * Une honetan aukeratuta dagoen taldea.
-     */
+    /// <summary>
+    /// Une honetan aukeratuta dagoen taldea.
+    /// </summary>
     Taldea? taldea;
 
-    /**
-     * Pantaila hasieratzen du.
-     */
+    /// <summary>
+    /// Pantaila hasieratzen du.
+    /// </summary>
     public TaldeakPage()
     {
         InitializeComponent();
     }
 
-    /**
-     * Pantaila agertzen den bakoitzean zerrenda berriz kargatzen du.
-     */
+    /// <summary>
+    /// Pantaila agertzen den bakoitzean zerrenda berriz kargatzen du.
+    /// </summary>
     protected override void OnAppearing()
     {
         base.OnAppearing();
         Berritu();
     }
 
-    /**
-     * Taldeen zerrenda datu-basetik kargatzen du eta aukeratutako taldea mantentzen saiatzen da.
-     */
+    /// <summary>
+    /// Taldeen zerrenda datu-basetik kargatzen du eta aukeratutako taldea mantentzen saiatzen da.
+    /// </summary>
     void Berritu()
     {
         int? id = HautatzekoId ?? taldea?.Id;
@@ -49,9 +49,9 @@ public partial class TaldeakPage : ContentPage
         TaldeaErakutsi();
     }
 
-    /**
-     * Zerrendan talde bat aukeratzean bere datuak erakusten ditu.
-     */
+    /// <summary>
+    /// Zerrendan talde bat aukeratzean bere datuak erakusten ditu.
+    /// </summary>
     void TaldeaAukeratu(object? sender, SelectionChangedEventArgs e)
     {
         if (e.CurrentSelection.FirstOrDefault() is not Taldea t) return;
@@ -59,9 +59,9 @@ public partial class TaldeakPage : ContentPage
         TaldeaErakutsi();
     }
 
-    /**
-     * Aukeratutako taldearen datuak, kideak, gehitu daitezkeen musikariak eta diskoak erakusten ditu.
-     */
+    /// <summary>
+    /// Aukeratutako taldearen datuak, kideak, gehitu daitezkeen musikariak eta diskoak erakusten ditu.
+    /// </summary>
     void TaldeaErakutsi()
     {
         HutsaLabel.IsVisible = taldea == null;
@@ -78,26 +78,26 @@ public partial class TaldeakPage : ContentPage
         TaldeDiskoZerrenda.ItemsSource = Datuak.TaldearenDiskoak(taldea);
     }
 
-    /**
-     * Talde berria sortzeko formularioa irekitzen du.
-     */
+    /// <summary>
+    /// Talde berria sortzeko formularioa irekitzen du.
+    /// </summary>
     async void TaldeBerria(object? sender, EventArgs e)
     {
         await Navigation.PushAsync(new TaldeFormPage());
     }
 
-    /**
-     * Aukeratutako taldea editatzeko formularioa irekitzen du.
-     */
+    /// <summary>
+    /// Aukeratutako taldea editatzeko formularioa irekitzen du.
+    /// </summary>
     async void TaldeaEditatu(object? sender, EventArgs e)
     {
         if (taldea == null) return;
         await Navigation.PushAsync(new TaldeFormPage(taldea));
     }
 
-    /**
-     * Berrespena eskatu ondoren taldea ezabatzen du. Diskoak baditu, errorea erakusten du.
-     */
+    /// <summary>
+    /// Berrespena eskatu ondoren taldea ezabatzen du. Diskoak baditu, errorea erakusten du.
+    /// </summary>
     async void TaldeaEzabatu(object? sender, EventArgs e)
     {
         if (taldea == null) return;
@@ -111,9 +111,9 @@ public partial class TaldeakPage : ContentPage
         Berritu();
     }
 
-    /**
-     * Kide baten gainean klik egitean bere Musikaria pantaila irekitzen du.
-     */
+    /// <summary>
+    /// Kide baten gainean klik egitean bere Musikaria pantaila irekitzen du.
+    /// </summary>
     async void KideaAukeratu(object? sender, SelectionChangedEventArgs e)
     {
         if (e.CurrentSelection.FirstOrDefault() is not Musikaria musikaria) return;
@@ -121,9 +121,9 @@ public partial class TaldeakPage : ContentPage
         await Navigation.PushAsync(new MusikariaPage(musikaria));
     }
 
-    /**
-     * Musikaria taldetik kentzen du (musikaria ez da ezabatzen).
-     */
+    /// <summary>
+    /// Musikaria taldetik kentzen du (musikaria ez da ezabatzen).
+    /// </summary>
     async void KideaKendu(object? sender, EventArgs e)
     {
         if (taldea == null || (sender as Button)?.BindingContext is not Musikaria m) return;
@@ -132,9 +132,9 @@ public partial class TaldeakPage : ContentPage
         TaldeaErakutsi();
     }
 
-    /**
-     * Desplegablean aukeratutako musikaria taldean sartzen du (N:M erlazioa).
-     */
+    /// <summary>
+    /// Desplegablean aukeratutako musikaria taldean sartzen du (N:M erlazioa).
+    /// </summary>
     async void KideaGehitu(object? sender, EventArgs e)
     {
         if (taldea == null) return;
@@ -147,9 +147,9 @@ public partial class TaldeakPage : ContentPage
         TaldeaErakutsi();
     }
 
-    /**
-     * Musikari berria sortzeko formularioa irekitzen du; taldean automatikoki sartuko da.
-     */
+    /// <summary>
+    /// Musikari berria sortzeko formularioa irekitzen du; taldean automatikoki sartuko da.
+    /// </summary>
     async void MusikariBerria(object? sender, EventArgs e)
     {
         if (taldea == null) return;

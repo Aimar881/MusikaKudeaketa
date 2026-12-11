@@ -2,22 +2,22 @@ using MusikaKudeaketa.Modeloak;
 
 namespace MusikaKudeaketa;
 
-/**
- * Hasiera pantaila: datu-baseko estatistikak erakusten ditu.
- */
+/// <summary>
+/// Hasiera pantaila: datu-baseko estatistikak erakusten ditu.
+/// </summary>
 public partial class HasieraPage : ContentPage
 {
-    /**
-     * Pantaila hasieratzen du.
-     */
+    /// <summary>
+    /// Pantaila hasieratzen du.
+    /// </summary>
     public HasieraPage()
     {
         InitializeComponent();
     }
 
-    /**
-     * Pantaila agertzen den bakoitzean estatistikak berriz kargatzen ditu.
-     */
+    /// <summary>
+    /// Pantaila agertzen den bakoitzean estatistikak berriz kargatzen ditu.
+    /// </summary>
     protected override void OnAppearing()
     {
         base.OnAppearing();

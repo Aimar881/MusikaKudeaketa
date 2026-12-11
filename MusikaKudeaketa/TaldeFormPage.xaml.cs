@@ -2,19 +2,19 @@ using MusikaKudeaketa.Modeloak;
 
 namespace MusikaKudeaketa;
 
-/**
- * Taldea sortzeko edo editatzeko formularioa.
- */
+/// <summary>
+/// Taldea sortzeko edo editatzeko formularioa.
+/// </summary>
 public partial class TaldeFormPage : ContentPage
 {
-    /**
-     * Editatzen ari den taldea. null bada, talde berria da.
-     */
+    /// <summary>
+    /// Editatzen ari den taldea. null bada, talde berria da.
+    /// </summary>
     readonly Taldea? editatzekoa;
 
-    /**
-     * taldea pasatzen bada editatzeko moduan irekitzen da, bestela talde berria sortzeko.
-     */
+    /// <summary>
+    /// taldea pasatzen bada editatzeko moduan irekitzen da, bestela talde berria sortzeko.
+    /// </summary>
     public TaldeFormPage(Taldea? taldea = null)
     {
         InitializeComponent();
@@ -30,9 +30,9 @@ public partial class TaldeFormPage : ContentPage
         }
     }
 
-    /**
-     * Izena eta sortze-urtea (1900 eta oraingo urtea artean) balioztatzen ditu eta taldea gordetzen du.
-     */
+    /// <summary>
+    /// Izena eta sortze-urtea (1900 eta oraingo urtea artean) balioztatzen ditu eta taldea gordetzen du.
+    /// </summary>
     async void Gorde(object? sender, EventArgs e)
     {
         string izena = IzenaEntry.Text?.Trim() ?? "";
@@ -60,9 +60,9 @@ public partial class TaldeFormPage : ContentPage
         await Navigation.PopAsync();
     }
 
-    /**
-     * Aldaketak gorde gabe atzera egiten du.
-     */
+    /// <summary>
+    /// Aldaketak gorde gabe atzera egiten du.
+    /// </summary>
     async void Utzi(object? sender, EventArgs e)
     {
         await Navigation.PopAsync();

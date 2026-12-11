@@ -2,23 +2,23 @@ using MusikaKudeaketa.Modeloak;
 
 namespace MusikaKudeaketa;
 
-/**
- * Musikaria sortzeko edo editatzeko formularioa.
- */
+/// <summary>
+/// Musikaria sortzeko edo editatzeko formularioa.
+/// </summary>
 public partial class MusikariaFormPage : ContentPage
 {
-    /**
-     * Editatzen ari den musikaria. null bada, musikari berria da.
-     */
+    /// <summary>
+    /// Editatzen ari den musikaria. null bada, musikari berria da.
+    /// </summary>
     readonly Musikaria? editatzekoa;
-    /**
-     * Musikari berria talde honetan sartuko da (aukerakoa).
-     */
+    /// <summary>
+    /// Musikari berria talde honetan sartuko da (aukerakoa).
+    /// </summary>
     readonly Taldea? taldea;
 
-    /**
-     * musikaria pasatzen bada editatzeko moduan irekitzen da; taldea pasatzen bada, musikari berria talde horretan sartuko da.
-     */
+    /// <summary>
+    /// musikaria pasatzen bada editatzeko moduan irekitzen da; taldea pasatzen bada, musikari berria talde horretan sartuko da.
+    /// </summary>
     public MusikariaFormPage(Musikaria? musikaria = null, Taldea? taldea = null)
     {
         InitializeComponent();
@@ -39,9 +39,9 @@ public partial class MusikariaFormPage : ContentPage
         }
     }
 
-    /**
-     * Izena, abizenak eta jaiotze-data (ez etorkizunekoa) balioztatzen ditu eta musikaria gordetzen du.
-     */
+    /// <summary>
+    /// Izena, abizenak eta jaiotze-data (ez etorkizunekoa) balioztatzen ditu eta musikaria gordetzen du.
+    /// </summary>
     async void Gorde(object? sender, EventArgs e)
     {
         string izena = IzenaEntry.Text?.Trim() ?? "";
@@ -78,9 +78,9 @@ public partial class MusikariaFormPage : ContentPage
         await Navigation.PopAsync();
     }
 
-    /**
-     * Aldaketak gorde gabe atzera egiten du.
-     */
+    /// <summary>
+    /// Aldaketak gorde gabe atzera egiten du.
+    /// </summary>
     async void Utzi(object? sender, EventArgs e)
     {
         await Navigation.PopAsync();
